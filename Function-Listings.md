@@ -23,13 +23,13 @@
 
 ## JSON Constructors
 
-- `JsonData(toplevel_or_fname)`: Denotes a JSON data structure, headed by the given top structure (should be `JsonMap(...)` or `JsonList(...)`. This represents an actual data structure ID and should be the final value stored in variables. If the top-level structure is `JsonMap(...)`, a map will be returned. If the top-level structure is `JsonList(...)`, a map with a `"default"` key containing the list will be returned, as per `json_decode()` convention.
+- `JsonStruct(toplevel_or_fname)`: Denotes a JSON data structure, headed by the given top structure (should be `JsonMap(...)` or `JsonList(...)`. This represents an actual data structure ID and should be the final value stored in variables. If the top-level structure is `JsonMap(...)`, a map will be returned. If the top-level structure is `JsonList(...)`, a map with a `"default"` key containing the list will be returned, as per `json_decode()` convention.
 
-**Alternative usage**: If a file name string is provided to `JsonData()`, this is the same as `json_load()`.
+**Alternative usage**: If a file name string is provided to `JsonStruct()`, this is the same as `json_load()`.
 
-- `JsonList(...)`: Denotes a JSON array with the given key-value pairs. Use this only within `JsonData(...)`, `JsonList(...)` or `JsonMap(...)`.
+- `JsonList(...)`: Denotes a JSON array with the given key-value pairs. Use this only within `JsonStruct(...)`, `JsonList(...)` or `JsonMap(...)`.
 
-- `JsonMap(...)`: Denotes a JSON object with the given key-value pairs. Use this only within `JsonData(...)`, `JsonList(...)` or `JsonMap(...)`.
+- `JsonMap(...)`: Denotes a JSON object with the given key-value pairs. Use this only within `JsonStruct(...)`, `JsonList(...)` or `JsonMap(...)`.
 
 ### Examples of Constructor Usage
 
