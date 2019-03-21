@@ -52,7 +52,7 @@ player = JsonStruct(JsonMap(
 
 JSON toolkit allows you to iterate through a JSON structure or a sublayer of it using the following syntax:
 ```
-for (var iter = json_iterate(jsonstruct, <path>); json_has_next(iter); json_next(iter))
+for (var iter = json_iterate(jsonstruct, <path>, ds_type_<map or list>); json_has_next(iter); json_next(iter))
 ```
 Inside the loop, you may refer to the current value as `iter[JSONITER.VALUE]` (`iter[0]`) and the current key or index as `iter[JSONITER.KEY]` (`iter[1]`).
 
@@ -68,10 +68,10 @@ var json_data = JsonStruct(JsonMap(
         "likes", JsonList("basketball", "backgammon", "bulgogi")
     )
 ));
-for (var i = json_iterate(json_data); json_has_next(i); json_next(i)) {
+for (var i = json_iterate(json_data, ds_type_map); json_has_next(i); json_next(i)) {
     var name = i[JSONITER.KEY],
         message = "Hello from " + name + "! " + name + " likes ";
-    for (var j = json_iterate(json_data, name, "likes"); json_has_next(j); json_next(j)) {
+    for (var j = json_iterate(json_data, name, "likes", ds_type_list); json_has_next(j); json_next(j)) {
         if (j[JSONITER.KEY] > 0) {
             message + " and ";
         }
