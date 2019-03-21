@@ -73,7 +73,7 @@ for (var i = json_iterate(json_data, ds_type_map); json_has_next(i); json_next(i
         message = "Hello from " + name + "! " + name + " likes ";
     for (var j = json_iterate(json_data, name, "likes", ds_type_list); json_has_next(j); json_next(j)) {
         if (j[JSONITER.KEY] > 0) {
-            message + " and ";
+            message += " and ";
         }
         message += j[JSONITER.VALUE];
     }
