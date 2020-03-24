@@ -16,10 +16,14 @@
 
 - `json_load(fname)`: Load the given file name, decode it and return a JSON structure.
 - `json_save(fname, jsonstruct)`: Encode the given JSON structure and save it in the given file name.
+- `json_load_encrypted(fname, key)`: Load the given file name, decrypt with the given key and decode it, then return a JSON structure.
+- `json_save_encrypted(fname, jsonstruct, key)`: Encode the given JSON structure and encrypt the result with the given key, then save it in the given file name.
 
-## Encoding
+## Encoding and Decoding
 
 - `json_encode_as_list(jsonstruct)`: Same as `json_encode()`, but strips the `{"default":` and `}` around the top-level list.
+- `json_encrypt(jsonstruct, key)`: Encode to JSON using `json_encode()`, then encrypt the result using the given key and return the resulting string.
+- `json_decrypt(jsonencstr, key)`: Decode the encrypted JSON string using the given key, then decode the result using `json_decode()` and return the final JSON structure.
 
 ## JSON Constructors
 
